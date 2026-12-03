@@ -31,11 +31,18 @@ fun <T> List<T>.split(predicate: (T) -> Boolean): List<List<T>> =
 /**
  * Splits a string into a pair based on given delimiter.
  */
-fun <T> String.pair(delimiter: String): Pair<T, T> = split(delimiter)
-    .let { Pair(it[0] as T, it[1] as T) }
+fun <T> String.pair(delimiter: String, transform: (String) -> T): Pair<T, T> =
+    split(delimiter).let { transform(it[0]) to transform(it[1]) }
+
+fun String.pair(delimiter: String): Pair<String, String> =
+    pair(delimiter) { it }
 
 
 /**
  * Splits a list of strings into a list of pairs based on given delimiter.
  */
-fun <T> List<String>.pairs(delimiter: String): List<Pair<T, T>> = map { it.pair(delimiter) }
+fun <T> List<String>.pairs(delimiter: String, transform: (String) -> T): List<Pair<T, T>> =
+    map { it.pair(delimiter, transform) }
+
+fun List<String>.pairs(delimiter: String): List<Pair<String, String>> =
+    pairs(delimiter) { it }

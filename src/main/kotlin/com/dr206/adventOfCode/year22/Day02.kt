@@ -7,14 +7,14 @@ fun main() {
 
     fun part1(input: List<String>): Int {
         val strategyGuide = input
-            .pairs<String>(" ")
+            .pairs(" ")
             .map { Pair(it.first.toHand(), it.second.toHand()) }
         return strategyGuide.sumOf { getTotalPerHand(it) }
     }
 
     fun part2(input: List<String>): Int {
         val strategyGuide = input
-            .pairs<String>(" ")
+            .pairs(" ")
             .map { outcomeToHand(it) }
         return strategyGuide.sumOf { getTotalPerHand(it) }
     }
