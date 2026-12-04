@@ -33,15 +33,9 @@ private fun solution(
     transform: (List<String>) -> List<String>
 ): Int {
     fun String.shortestSequence(): Int = (1..length).first { q ->
-        (0 until q).all { col ->
-            var seen = '?'
-            (col until length step q).all { i ->
-                val c = this[i]
-                when {
-                    c == '?' -> true
-                    seen == '?' -> { seen = c; true }
-                    else -> seen == c
-                }
+        chunked(q).let { chunks ->
+            (0 until q).all { col ->
+                chunks.mapNotNull { it.getOrNull(col) }.toSet().minus('?').size <= 1
             }
         }
     }
