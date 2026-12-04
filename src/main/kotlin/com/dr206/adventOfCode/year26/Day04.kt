@@ -32,13 +32,19 @@ private fun solution(
     input: List<String>,
     transform: (List<String>) -> List<String>
 ): Int {
-    fun shortestSequence(colors: List<Char>, q: Int): Int = if (
-        colors.withIndex()
-            .groupBy({ it.index % q }, { it.value })
-            .values
-            .map { (it.toSet() - '?').size }
-            .all { it <= 1 }
-        ) q else shortestSequence(colors, q+1)
+    fun String.shortestSequence(): Int = (1..length).first { q ->
+        (0 until q).all { col ->
+            var seen = '?'
+            (col until length step q).all { i ->
+                val c = this[i]
+                when {
+                    c == '?' -> true
+                    seen == '?' -> { seen = c; true }
+                    else -> seen == c
+                }
+            }
+        }
+    }
 
-    return transform(input).sumOf { shortestSequence(it.toCharArray().toList(), 1) }
+    return transform(input).sumOf { it.shortestSequence() }
 }
